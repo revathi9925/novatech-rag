@@ -1,0 +1,11 @@
+[
+ {"question": "Why do RAG systems use overlapping chunks?", "expected_source": "rag_basics.txt", "expected_keywords": ["overlap", "boundary"], "answerable": true},
+ {"question": "How does reciprocal rank fusion combine two ranked lists?", "expected_source": "rag_basics.txt", "expected_keywords": ["rank"], "answerable": true},
+ {"question": "What does Grad-CAM show?", "expected_source": "cnn_basics.txt", "expected_keywords": ["heatmap"], "answerable": true},
+ {"question": "How does dropout help prevent overfitting?", "expected_source": "cnn_basics.txt", "expected_keywords": ["neurons"], "answerable": true},
+ {"question": "What is mean reciprocal rank?", "expected_source": "evaluation_metrics.txt", "expected_keywords": ["rank", "inverse"], "answerable": true},
+ {"question": "Why is accuracy misleading on imbalanced data?", "expected_source": "evaluation_metrics.txt", "expected_keywords": ["precision", "recall"], "answerable": true},
+ {"question": "What is the capital of Australia?", "expected_source": null, "expected_keywords": [], "answerable": false},
+ {"question": "Who won the 2018 football world cup?", "expected_source": null, "expected_keywords": [], "answerable": false},
+ {"question": "How do I bake sourdough bread?", "expected_source": null, "expected_keywords": [], "answerable": false}
+]

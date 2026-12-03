@@ -1,0 +1,7 @@
+A convolutional neural network (CNN) is a deep learning model designed for grid-like data such as images. Convolutional layers slide small filters across the image to detect local patterns such as edges and textures. Early layers learn simple features and deeper layers combine them into complex shapes.
+
+Pooling layers reduce the spatial size of feature maps, which lowers computation and gives some translation invariance. Global average pooling replaces large dense layers by averaging each feature map into a single number, which reduces the number of parameters.
+
+Overfitting happens when a model memorises the training set. Data augmentation such as random flips, rotations and zooms creates varied training examples. Dropout randomly switches off neurons during training. Early stopping halts training when the validation loss stops improving.
+
+Grad-CAM is an explainability technique. It uses the gradients flowing into the last convolutional layer to produce a heatmap showing which image regions influenced the prediction, which helps users trust or question a model's decision.

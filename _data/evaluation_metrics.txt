@@ -1,0 +1,7 @@
+Accuracy is the fraction of predictions that are correct. It can be misleading on imbalanced data, so precision and recall are also reported. Precision is the fraction of predicted positives that are truly positive. Recall is the fraction of actual positives that the model finds. The F1 score is the harmonic mean of precision and recall.
+
+A confusion matrix counts true positives, false positives, true negatives and false negatives, and shows which kinds of mistakes a classifier makes. Models should be evaluated on a held-out test set that was never used for training or tuning.
+
+For retrieval systems, hit rate at k measures whether a relevant document appears in the top k results. Mean reciprocal rank (MRR) averages the inverse of the rank at which the first relevant result appears, so finding the right document at rank one scores 1.0 and at rank two scores 0.5.
+
+RAG answers are also judged for faithfulness, meaning every claim is supported by the retrieved context, and for answer correctness against a reference answer.
