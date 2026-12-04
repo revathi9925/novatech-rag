@@ -107,7 +107,7 @@ with tab_ask:
                 sem = f"semantic {h['sem']:.2f}" if h.get("sem") is not None else ""
                 tf = f"tfidf {h['tfidf']:.2f}" if h.get("tfidf") is not None else ""
                 st.markdown(f"**[{i}] {h['source']} — page {h['page']}**  \n`{sem} {tf}`")
-                st.write(h["text"])
+                st.text(h["text"])
                 st.divider()
 
 with tab_cmp:

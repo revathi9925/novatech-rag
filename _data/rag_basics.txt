@@ -1,7 +1,0 @@
-Retrieval-Augmented Generation (RAG) combines a retriever with a large language model. Instead of relying only on what the model memorised during training, the system first retrieves relevant passages from an external document collection and gives them to the model as context. This reduces hallucination because answers can be grounded in the retrieved text and cited.
-
-A typical RAG pipeline has four stages. Documents are split into chunks, usually with some overlap so that sentences cut at a boundary are not lost. Each chunk is converted into an embedding vector by an embedding model. The vectors are stored in a vector database such as ChromaDB. At query time the question is embedded, the nearest chunks are retrieved by cosine similarity, and the language model writes an answer from them.
-
-Chunk size is a trade-off. Small chunks give precise retrieval but may lose context. Large chunks keep context but dilute the relevance signal. Overlap between neighbouring chunks protects information that falls on a boundary.
-
-Hybrid retrieval combines semantic search with keyword search such as TF-IDF or BM25. Reciprocal rank fusion merges the two ranked lists by summing the inverse of each rank. Hybrid methods help when a query contains rare technical terms that embeddings represent poorly.

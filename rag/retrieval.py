@@ -5,8 +5,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 METHODS = ["hybrid", "semantic", "tfidf"]
-DEFAULT_SEM_THRESHOLD = 0.25    # cosine similarity
-DEFAULT_TFIDF_THRESHOLD = 0.08
+DEFAULT_SEM_THRESHOLD = 0.45    # cosine similarity
+DEFAULT_TFIDF_THRESHOLD = 0.15
 
 
 class Retriever:

@@ -61,7 +61,7 @@ def method_comparison(results: dict[str, list[dict]]):
 
 def eval_chart(rows: list[dict]):
     df = pd.DataFrame(rows)
-    metrics = [c for c in ["hit@k", "MRR", "answered", "refusal_ok", "keyword_recall", "faithfulness"]
+    metrics = [c for c in ["hit@k", "MRR", "kw_hit@k", "kw_MRR", "answered", "refusal_ok", "keyword_recall", "faithfulness"]
                if c in df.columns]
     long = df.melt(id_vars="method", value_vars=metrics, var_name="metric", value_name="value")
     fig = px.bar(long, x="metric", y="value", color="method", barmode="group",

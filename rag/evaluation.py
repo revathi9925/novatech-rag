@@ -15,6 +15,7 @@ def run_eval(retriever, qa: list[dict], k: int = 4,
     rows = []
     for m in METHODS:
         hit, rr, answered = 0, 0.0, 0
+        kw_hit, kw_rr, kw_n = 0, 0.0, 0
         kw_scores, faithful = [], []
         for q in answerable:
             hits = retriever.search(q["question"], m, k)
@@ -22,6 +23,14 @@ def run_eval(retriever, qa: list[dict], k: int = 4,
             if q.get("expected_source") in srcs:
                 hit += 1
                 rr += 1.0 / (srcs.index(q["expected_source"]) + 1)
+            kws = [w.lower() for w in q.get("expected_keywords", [])]
+            if kws:  # chunk-level check: does a retrieved chunk contain all expected keywords?
+                kw_n += 1
+                for rank, h in enumerate(hits, 1):
+                    if all(w in h["text"].lower() for w in kws):
+                        kw_hit += 1
+                        kw_rr += 1.0 / rank
+                        break
             if is_sufficient(hits, sem_thr, tfidf_thr):
                 answered += 1
                 if generate:
@@ -40,6 +49,7 @@ def run_eval(retriever, qa: list[dict], k: int = 4,
                       for q in unanswerable)
         n, u = max(len(answerable), 1), max(len(unanswerable), 1)
         row = {"method": m, "hit@k": hit / n, "MRR": rr / n,
+               "kw_hit@k": kw_hit / max(kw_n, 1), "kw_MRR": kw_rr / max(kw_n, 1),
                "answered": answered / n, "refusal_ok": refused / u}
         if generate:
             row["keyword_recall"] = sum(kw_scores) / max(len(kw_scores), 1)

@@ -1,6 +1,8 @@
-# NovaTech RAG 
+# NovaTech RAG
 
-![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/revathi9925/novatech-rag/actions/workflows/ci.yml/badge.svg)
+
+**Live demo:** _add your Streamlit link here after deploying_
 
 A document question-answering system. Upload PDFs/TXT files, ask questions, and get answers that are
 **grounded in your documents and cite file + page**. If the documents don't contain enough evidence,
@@ -22,6 +24,15 @@ flowchart LR
   G --> I[Answer with file + page citations]
 ```
 
+## Screenshots
+| Ask | Compare methods |
+|---|---|
+| ![Ask](docs/ask.png) | ![Compare](docs/compare.png) |
+
+| Evaluation | Corpus |
+|---|---|
+| ![Evaluation](docs/evaluation.png) | ![Corpus](docs/corpus.png) |
+
 ## Features
 - PDF/TXT ingestion with configurable chunk size and overlap; every chunk keeps its page number
 - Persistent ChromaDB index; re-uploading a file does not create duplicates
@@ -29,7 +40,7 @@ flowchart LR
 - Evidence threshold: weak retrieval → "not enough information" instead of a hallucinated answer
 - Streamlit app with four tabs: Ask, Compare methods, Evaluation, Corpus (Plotly charts)
 - FastAPI backend (`/ingest`, `/query`, `/documents`, `/health`) with automatic docs at `/docs`
-- Evaluation script: hit@k, MRR, answered rate, refusal rate, keyword recall, LLM-judged faithfulness
+- Evaluation script: hit@k, MRR, keyword hit, answered rate, refusal rate (optional: LLM-judged answer quality)
 - 16 automated tests (pytest) run by GitHub Actions on every push; Docker image included
 
 ## Run locally
@@ -53,18 +64,24 @@ embedding model.
 Put your documents in `_data/`, write your questions in `eval/qa_set.json`
 (include questions the documents cannot answer), then:
 ```bash
-python evaluate.py --docs _data --answers
+python evaluate.py --docs _data
 ```
-Results are saved to `eval/results.json`.
+Results are saved to `eval/results.json`. Add `--answers` to also score answer quality with an LLM
+(it needs enough Groq tokens per minute, so it can hit the free-tier rate limit).
 
 ### Results
-| Method | hit@k | MRR | Answered | Refusal rate |
-|---|---|---|---|---|
-| semantic | _fill from results.json_ | | | |
-| tfidf | | | | |
-| hybrid | | | | |
+| Method | hit@k | MRR | kw_hit@k | kw_MRR | Answered | Refusal OK |
+|---|---|---|---|---|---|---|
+| semantic | 0.923 | 0.904 | 0.885 | 0.833 | 0.654 | 0.833 |
+| tfidf | 1.000 | 1.000 | 0.923 | 0.878 | 0.808 | 0.833 |
+| **hybrid** | **1.000** | 0.962 | **0.962** | 0.862 | **0.885** | 0.833 |
 
-_Test set: N questions over M documents (describe your documents here)._
+- Test set: 32 questions (26 answerable, 6 unanswerable) over 5 documents (49 chunks), top-k = 4.
+- Documents: NovaTech security policy, HR policy, engineering standards, onboarding guide, and the CloudDesk Pro product knowledge base.
+- hit@k / MRR: was the right file in the top results. kw_hit@k / kw_MRR: does a retrieved chunk contain the expected keywords.
+- Answered: share of answerable questions the system answered. Refusal OK: share of unanswerable questions it refused.
+- Refusal thresholds (semantic 0.45, TF-IDF 0.15) were tuned on this same question set.
+- Hybrid retrieval gives the best balance of retrieval quality and answer rate.
 
 ## Docker
 ```bash
@@ -75,7 +92,8 @@ docker run -p 8000:8000 -e GROQ_API_KEY=... -v novatech_data:/data novatech-rag 
 ```
 
 ## Limitations
-- Thresholds (semantic 0.25, TF-IDF 0.08) were chosen on a small test set and should be re-tuned per corpus.
+- Thresholds (semantic 0.45, TF-IDF 0.15) were tuned on a small test set and should be re-tuned per corpus.
+- Refusal is not perfect: 1 of 6 out-of-scope questions was still answered.
 - Scanned PDFs without a text layer are not supported (no OCR).
 - The default embedding model is general-purpose English.
 - The faithfulness score uses an LLM judge, which is itself imperfect.

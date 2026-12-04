@@ -1,11 +1,262 @@
 [
- {"question": "Why do RAG systems use overlapping chunks?", "expected_source": "rag_basics.txt", "expected_keywords": ["overlap", "boundary"], "answerable": true},
- {"question": "How does reciprocal rank fusion combine two ranked lists?", "expected_source": "rag_basics.txt", "expected_keywords": ["rank"], "answerable": true},
- {"question": "What does Grad-CAM show?", "expected_source": "cnn_basics.txt", "expected_keywords": ["heatmap"], "answerable": true},
- {"question": "How does dropout help prevent overfitting?", "expected_source": "cnn_basics.txt", "expected_keywords": ["neurons"], "answerable": true},
- {"question": "What is mean reciprocal rank?", "expected_source": "evaluation_metrics.txt", "expected_keywords": ["rank", "inverse"], "answerable": true},
- {"question": "Why is accuracy misleading on imbalanced data?", "expected_source": "evaluation_metrics.txt", "expected_keywords": ["precision", "recall"], "answerable": true},
- {"question": "What is the capital of Australia?", "expected_source": null, "expected_keywords": [], "answerable": false},
- {"question": "Who won the 2018 football world cup?", "expected_source": null, "expected_keywords": [], "answerable": false},
- {"question": "How do I bake sourdough bread?", "expected_source": null, "expected_keywords": [], "answerable": false}
+ {
+  "question": "What is the minimum password length at NovaTech?",
+  "expected_source": "security_policy.txt",
+  "expected_keywords": [
+   "minimum 12",
+   "uppercase"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Is SMS-based two-factor authentication accepted at NovaTech, and why?",
+  "expected_source": "security_policy.txt",
+  "expected_keywords": [
+   "sms",
+   "sim-swap"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "After how many minutes do idle sessions time out on sensitive systems like AWS and the HR portal?",
+  "expected_source": "security_policy.txt",
+  "expected_keywords": [
+   "30 minutes",
+   "aws"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Which VPN client does NovaTech provide for remote work?",
+  "expected_source": "security_policy.txt",
+  "expected_keywords": [
+   "wireguard"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Where should I forward a suspicious phishing email at NovaTech?",
+  "expected_source": "security_policy.txt",
+  "expected_keywords": [
+   "phishing@novatech.in"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Can NovaTech employees paste customer data into external AI tools?",
+  "expected_source": "security_policy.txt",
+  "expected_keywords": [
+   "customer data",
+   "external ai"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How many days of paid annual leave do full-time employees get?",
+  "expected_source": "company_hr_policy.txt",
+  "expected_keywords": [
+   "24 days"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How many unused annual leave days can be carried forward to the next year?",
+  "expected_source": "company_hr_policy.txt",
+  "expected_keywords": [
+   "10 days",
+   "carried forward"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How many days of paid paternity leave do male employees get?",
+  "expected_source": "company_hr_policy.txt",
+  "expected_keywords": [
+   "15 days",
+   "paternity"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How much internet expense is reimbursed per month for work from home?",
+  "expected_source": "company_hr_policy.txt",
+  "expected_keywords": [
+   "1,500",
+   "internet"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Within how many days must expense claims be submitted through the HR portal?",
+  "expected_source": "company_hr_policy.txt",
+  "expected_keywords": [
+   "30 days",
+   "hr portal"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "What notice period applies during probation at NovaTech?",
+  "expected_source": "company_hr_policy.txt",
+  "expected_keywords": [
+   "15 days",
+   "notice"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How many approvals does a pull request need before merging?",
+  "expected_source": "engineering_standards.txt",
+  "expected_keywords": [
+   "1 approval"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "What is the minimum code coverage required for new code?",
+  "expected_source": "engineering_standards.txt",
+  "expected_keywords": [
+   "80%"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How long do access tokens last for API authentication?",
+  "expected_source": "engineering_standards.txt",
+  "expected_keywords": [
+   "access tokens",
+   "1 hour"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "What is the maximum query time allowed for API endpoints?",
+  "expected_source": "engineering_standards.txt",
+  "expected_keywords": [
+   "500ms"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "What time should a new employee report to reception on the first day?",
+  "expected_source": "onboarding_guide.txt",
+  "expected_keywords": [
+   "9:30 am",
+   "reception"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Which laptop do engineering employees receive on day 1?",
+  "expected_source": "onboarding_guide.txt",
+  "expected_keywords": [
+   "macbook pro"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How long is the mandatory security awareness training for new joiners?",
+  "expected_source": "onboarding_guide.txt",
+  "expected_keywords": [
+   "security awareness",
+   "1 hour"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How much does a meal cost at the subsidized cafeteria?",
+  "expected_source": "onboarding_guide.txt",
+  "expected_keywords": [
+   "rs 80-120"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How long is the CloudDesk Pro free trial?",
+  "expected_source": "product_knowledge_base.txt",
+  "expected_keywords": [
+   "14-day"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "What does the CloudDesk Pro Starter plan cost per user per month when billed annually?",
+  "expected_source": "product_knowledge_base.txt",
+  "expected_keywords": [
+   "starter",
+   "299"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How often does CloudDesk Pro back up its full database?",
+  "expected_source": "product_knowledge_base.txt",
+  "expected_keywords": [
+   "6 hours"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How long is the grace period after a failed payment in CloudDesk Pro?",
+  "expected_source": "product_knowledge_base.txt",
+  "expected_keywords": [
+   "14 days",
+   "grace period"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "What is the session timeout in CloudDesk Pro?",
+  "expected_source": "product_knowledge_base.txt",
+  "expected_keywords": [
+   "8 hours",
+   "inactivity"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "Which CloudDesk Pro plan includes SSO support?",
+  "expected_source": "product_knowledge_base.txt",
+  "expected_keywords": [
+   "sso",
+   "business"
+  ],
+  "answerable": true
+ },
+ {
+  "question": "How many days of bereavement leave do NovaTech employees get?",
+  "expected_source": null,
+  "expected_keywords": [],
+  "answerable": false
+ },
+ {
+  "question": "Does CloudDesk Pro have an iOS mobile app?",
+  "expected_source": null,
+  "expected_keywords": [],
+  "answerable": false
+ },
+ {
+  "question": "What is the salary band for a senior engineer at NovaTech?",
+  "expected_source": null,
+  "expected_keywords": [],
+  "answerable": false
+ },
+ {
+  "question": "What is the capital of Australia?",
+  "expected_source": null,
+  "expected_keywords": [],
+  "answerable": false
+ },
+ {
+  "question": "Who won the 2018 football world cup?",
+  "expected_source": null,
+  "expected_keywords": [],
+  "answerable": false
+ },
+ {
+  "question": "How do I bake sourdough bread?",
+  "expected_source": null,
+  "expected_keywords": [],
+  "answerable": false
+ }
 ]

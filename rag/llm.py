@@ -7,7 +7,12 @@ from groq import Groq
 
 SYSTEM_PROMPT = (
     "You answer questions using ONLY the numbered context passages provided. "
-    "Cite the passages you use inline like [1] or [2][3]. "
+    "Format every answer like this:\n"
+    "1. One short sentence that directly answers the question.\n"
+    "2. Then 2-5 bullet points (start each with '- ') giving the key details, "
+    "each ending with its citation like [1] or [2].\n"
+    "Use simple clear language and keep it under 120 words unless the user asks for more. "
+    "Do not copy long text from the passages; summarise in your own words. "
     "If the passages do not contain enough information, reply exactly: "
     "\"I don't have enough information in the uploaded documents to answer that.\" "
     "Never use outside knowledge."
