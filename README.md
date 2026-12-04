@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/revathi9925/novatech-rag/actions/workflows/ci.yml/badge.svg)
 
-**Live demo:** _add your Streamlit link here after deploying_
+**Live demo:** [https://novatech-rag-vqm48kefwwhzmacjp3esja.streamlit.app/](https://novatech-rag-vqm48kefwwhzmacjp3esja.streamlit.app/)
 
 A document question-answering system. Upload PDFs/TXT files, ask questions, and get answers that are
 **grounded in your documents and cite file + page**. If the documents don't contain enough evidence,
