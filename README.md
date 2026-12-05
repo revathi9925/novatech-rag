@@ -41,7 +41,8 @@ flowchart LR
 - Streamlit app with four tabs: Ask, Compare methods, Evaluation, Corpus (Plotly charts)
 - FastAPI backend (`/ingest`, `/query`, `/documents`, `/health`) with automatic docs at `/docs`
 - Evaluation script: hit@k, MRR, keyword hit, answered rate, refusal rate (optional: LLM-judged answer quality)
-- 16 automated tests (pytest) run by GitHub Actions on every push; Docker image included
+- 16 automated tests (pytest) run by GitHub Actions on every push
+- Docker image for containerized deployment
 
 ## Run locally
 ```bash
@@ -51,6 +52,31 @@ copy .env.example .env      # then add your own GROQ_API_KEY
 streamlit run app.py        # UI  -> http://localhost:8501
 uvicorn api:app --reload    # API -> http://localhost:8000/docs
 ```
+
+## Run with Docker
+1. Copy `.env.example` to `.env` and add your own `GROQ_API_KEY`.
+2. Build and run the API:
+```bash
+docker build -t novatech-rag .
+docker run -p 8000:8000 --env-file .env novatech-rag
+```
+3. Open http://localhost:8000/docs
+
+To run the Streamlit UI from the same image instead:
+```bash
+docker run -p 8501:8501 --env-file .env novatech-rag \
+  streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+```
+
+Note: the index lives inside the container, so upload your documents again after a restart.
+
+### Example query
+Question: "What are the password requirements?" (`POST /query`, method `hybrid`, k = 4)
+
+![Query response](docs/query_response.png)
+
+The answer lists the 12-character minimum, the character rules, no reuse of the last 5 passwords and the
+90-day change, each with a `[1]` citation. The `sources` list shows the semantic and TF-IDF scores for each chunk.
 
 ## Tests
 ```bash
@@ -82,14 +108,6 @@ Results are saved to `eval/results.json`. Add `--answers` to also score answer q
 - Answered: share of answerable questions the system answered. Refusal OK: share of unanswerable questions it refused.
 - Refusal thresholds (semantic 0.45, TF-IDF 0.15) were tuned on this same question set.
 - Hybrid retrieval gives the best balance of retrieval quality and answer rate.
-
-## Docker
-```bash
-docker build -t novatech-rag .
-docker run -p 8501:8501 -e GROQ_API_KEY=... -v novatech_data:/data novatech-rag          # UI
-docker run -p 8000:8000 -e GROQ_API_KEY=... -v novatech_data:/data novatech-rag \
-  uvicorn api:app --host 0.0.0.0 --port 8000                                              # API
-```
 
 ## Limitations
 - Thresholds (semantic 0.45, TF-IDF 0.15) were tuned on a small test set and should be re-tuned per corpus.
